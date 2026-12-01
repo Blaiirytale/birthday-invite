@@ -4,6 +4,11 @@ const CONFIG = {
   age: "21",
   babyPhoto: "images/baby.jpg",
   tiaraPhoto: "images/tiara.png",
+  endingGift: {
+    box: "images/gift-box.png",
+    lid: "images/gift-lid.png",
+    frontEdge: "polygon(0 16.2%, 50% 34.8%, 100% 16.2%, 100% 100%, 0 100%)"
+  },
   ogPhoto: "images/og.jpg",
   socialTitle: { en: "You're invited to Izzie's bday", zh: "邀請你來參加 Izzie 的生日派對" },
   headline: { en: "You are invited", zh: "誠摯邀請你" },

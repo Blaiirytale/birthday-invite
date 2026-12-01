@@ -80,8 +80,32 @@ function BirthdayDressup(app, section, ending) {
   endingTitle.id = "ending-title";
   ending.setAttribute("aria-labelledby", endingTitle.id);
   const endingPortraits = looks.map(look => portrait(look, true));
+  const endingGift = CONFIG.endingGift;
+  const presents = Array.from({ length: 6 }, () => element("span", {
+    className: "ending-present"
+  }, element("span")));
+  const giftPile = element("div", { className: "ending-gifts", "aria-hidden": "true" }, ...presents);
+  const giftFallback = element("span", {
+    className: "ending-present ending-present-center", "aria-hidden": "true"
+  }, element("span"));
   const endingStage = element("div", { className: "ending-art" },
-    BirthdayStickers(app, 15, "ending-confetti"), icon("spark", "ending-spark"), ...endingPortraits);
+    BirthdayStickers(app, 21, "ending-confetti"), icon("spark", "ending-spark"),
+    icon("star", "ending-star"), giftPile, ...endingPortraits, giftFallback);
+  if (endingGift?.box) {
+    const box = element("img", { className: "ending-box", alt: "", draggable: false });
+    box.addEventListener("load", () => {
+      const front = box.cloneNode();
+      front.classList.add("ending-box-front");
+      if (endingGift.frontEdge) front.style.clipPath = endingGift.frontEdge;
+      giftFallback.replaceWith(box, front);
+    }, { once: true });
+    box.src = endingGift.box;
+  }
+  if (endingGift?.lid) {
+    const lid = element("img", { className: "ending-lid", alt: "", draggable: false });
+    lid.addEventListener("load", () => endingStage.append(lid), { once: true });
+    lid.src = endingGift.lid;
+  }
   ending.append(endingTitle, endingStage,
     label("a", "top", { href: "#top", className: "sticker-button" }));
   if ("IntersectionObserver" in window) {

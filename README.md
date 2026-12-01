@@ -10,6 +10,7 @@ The filenames are case-sensitive. Add the opening and link-preview photos when s
 | --- | --- |
 | `images/baby.jpg` | A baby or childhood photo. The site crops it to the poster and renders it in royal-blue duotone halftone. Start with a close-up and leave space above the head for the tiara. |
 | `images/tiara.png` | A front-facing tiara cutout with a transparent background. Set `tiaraPhoto` to an empty string in `config.js` to use the illustrated crown. |
+| `images/gift-box.png` and `images/gift-lid.png` | Transparent cutouts of an open gift box and its lid for the finale. Set the paths in `endingGift` and adjust `frontEdge` to trace the open box’s front rim if you change its shape. |
 | `images/head.png` | An empty legacy slot kept for compatibility. The lookbook uses full-body cutouts. |
 | `images/og.jpg` | A share-preview JPEG. A 1200 × 630 image is a practical starting size. |
 

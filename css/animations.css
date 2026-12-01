@@ -22,6 +22,8 @@
 }
 .rsvp-sparkles:not([hidden]), .wish-pop { animation: sticker-pop .45s both; }
 .stickers-falling .paper-bit { animation: fall 4.4s linear calc(var(--delay) * 7) 2 both; }
+.stickers-falling .ending-portrait { animation: gift-reveal .72s cubic-bezier(.2,.72,.22,1) both; }
+.stickers-falling .ending-lid { animation: gift-lid .7s cubic-bezier(.18,.65,.3,1) both; }
 
 @keyframes crown-hover {
   0%, 100% { transform: translateY(-2px) rotate(-4deg); }
@@ -79,6 +81,16 @@
   from { opacity: 0; transform: translateY(-35px) rotate(0); }
   22%, 77% { opacity: .88; }
   to { opacity: 0; transform: translateY(286px) rotate(var(--spin)); }
+}
+@keyframes gift-reveal {
+  from { opacity: 0; translate: 0 62px; }
+  70% { opacity: 1; translate: 0 -5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes gift-lid {
+  from { opacity: 0; translate: -24% 75%; rotate: -16deg; }
+  76% { opacity: 1; translate: 0 -5%; rotate: 5deg; }
+  to { opacity: 1; translate: 0 0; rotate: 0deg; }
 }
 @keyframes cross-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cross-out { from { opacity: 1; } to { opacity: 0; } }

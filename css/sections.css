@@ -637,15 +637,125 @@
 }
 .ending::after { inset: auto 17px 5px; }
 .ending-title { margin-bottom: -8px; }
-.ending-art { display: grid; place-items: center; position: relative; margin: 0 auto 17px; }
-.ending-portrait {
-  width: min(59%, 170px);
-  height: clamp(210px, 65vw, 286px);
-  padding: 7px 0;
+.ending-art {
+  position: relative;
+  isolation: isolate;
+  height: clamp(285px, 87vw, 375px);
+  max-width: 374px;
+  margin: 0 auto 18px;
 }
-.ending-spark { position: absolute; width: 44px; color: var(--yellow); top: 29%; right: 5%; }
-.ending-spark svg { stroke: var(--ink); stroke-width: 4; }
+.ending-art::before {
+  content: "";
+  position: absolute;
+  inset: auto 4% 1% 4%;
+  height: 15%;
+  border-radius: 50%;
+  transform: rotate(-2deg);
+  background: radial-gradient(ellipse, #dc55a84f, #df58ad36 61%, transparent 73%);
+}
+.ending-portrait {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 11%;
+  width: min(58%, 185px);
+  height: 87%;
+  padding: 0;
+  transform: translateX(-50%) rotate(1.1deg);
+}
+.ending-box, .ending-lid {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 0 #2335a045);
+}
+.ending-box {
+  z-index: 1;
+  bottom: 2%;
+  left: 50%;
+  width: min(59%, 218px);
+  transform: translateX(-50%);
+}
+.ending-box-front {
+  z-index: 3;
+  clip-path: polygon(0 16.2%, 50% 34.8%, 100% 16.2%, 100% 100%, 0 100%);
+}
+.ending-lid {
+  z-index: 3;
+  top: 14%;
+  right: 1%;
+  width: 31%;
+  transform: rotate(17deg);
+}
+.ending-spark, .ending-star {
+  position: absolute;
+  width: 36px;
+  pointer-events: none;
+  filter: drop-shadow(1.5px 2px 0 #2335a055);
+}
+.ending-spark { color: var(--yellow); top: 21%; left: 13%; transform: rotate(-12deg); }
+.ending-star { color: var(--lime); top: 42%; right: 4%; width: 26px; transform: rotate(19deg); }
+.ending-spark svg, .ending-star svg { stroke: var(--ink); stroke-width: 4; }
+.ending-gifts { position: absolute; inset: 0; pointer-events: none; }
+.ending-present {
+  --paper: var(--lilac);
+  --ribbon: var(--yellow);
+  position: absolute;
+  z-index: 4;
+  aspect-ratio: 1.1;
+  width: 16%;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px 5px 6px 5px;
+  background:
+    linear-gradient(to right, transparent 39%, var(--ribbon) 39% 59%, transparent 59%),
+    var(--dots) 0 0 / 5px 5px, var(--paper);
+  box-shadow: 2px 3px 0 #2335a060, inset 0 -5px 0 #2335a019;
+}
+.ending-present::before {
+  content: "";
+  position: absolute;
+  inset: -5% -8% auto;
+  height: 23%;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px 4px 3px 2px;
+  background: inherit;
+}
+.ending-present > span {
+  position: absolute;
+  inset: auto 44% 102%;
+  height: 13%;
+  border: 1px solid var(--ink);
+  border-radius: 40%;
+  background: var(--ribbon);
+}
+.ending-present > span::before, .ending-present > span::after {
+  content: "";
+  position: absolute;
+  bottom: 20%;
+  width: 210%;
+  height: 105%;
+  border: 1px solid var(--ink);
+  border-radius: 55% 48% 30% 47%;
+  background: var(--ribbon);
+}
+.ending-present > span::before { right: 70%; transform: rotate(20deg); }
+.ending-present > span::after { left: 70%; transform: rotate(-20deg); }
+.ending-gifts > :nth-child(1) { bottom: 23%; left: 8%; --paper: var(--lilac); --ribbon: var(--hot); transform: rotate(-17deg); z-index: 1; }
+.ending-gifts > :nth-child(2) { bottom: 8%; left: 1%; width: 20%; --paper: var(--lime); --ribbon: var(--lilac); transform: rotate(-11deg); }
+.ending-gifts > :nth-child(3) { bottom: 3%; left: 16%; width: 13%; --paper: var(--yellow); --ribbon: var(--hot); transform: rotate(10deg); }
+.ending-gifts > :nth-child(4) { bottom: 22%; right: 8%; width: 18%; --paper: var(--yellow); --ribbon: var(--hot); transform: rotate(12deg); z-index: 1; }
+.ending-gifts > :nth-child(5) { bottom: 7%; right: 0; width: 19%; --paper: var(--lilac); --ribbon: var(--lime); transform: rotate(10deg); }
+.ending-gifts > :nth-child(6) { bottom: 2%; right: 16%; width: 13%; --paper: var(--hot); --ribbon: var(--yellow); transform: rotate(-8deg); }
+.ending-present-center {
+  z-index: 3;
+  bottom: 3%;
+  left: 50%;
+  width: 45%;
+  aspect-ratio: 1.7;
+  --paper: var(--hot);
+  transform: translateX(-50%) rotate(-3deg);
+}
 .crown-confetti, .ending-confetti { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.ending-confetti { z-index: 5; }
 .paper-bit { position: absolute; width: 14px; color: var(--sticker-color); }
 .paper-bit svg { stroke: var(--ink); stroke-width: 3; }
 .crown-confetti .paper-bit { top: 37%; left: 48%; opacity: 0; }
