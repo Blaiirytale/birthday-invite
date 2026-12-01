@@ -30,8 +30,8 @@
     dynamic(() => { node.textContent = t(key, typeof replacements === "function" ? replacements() : replacements); });
     return node;
   };
-  const heading = (section, key, replacements) => {
-    const title = label("h2", key, { className: "section-title", id: section.id + "-title" }, replacements);
+  const heading = (section, key, replacements, tag = "h2") => {
+    const title = label(tag, key, { className: "section-title", id: section.id + "-title" }, replacements);
     section.setAttribute("aria-labelledby", title.id);
     return title;
   };
@@ -101,15 +101,21 @@
     return title;
   }
 
-  async function request(payload) {
+  async function request(payload, query) {
     const options = { credentials: "omit", redirect: "follow" };
+    const url = new URL(CONFIG.sheetEndpoint.trim(), location.href);
     if (payload) Object.assign(options, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
       body: JSON.stringify({ ...payload, lang })
     });
-    else options.cache = "no-store";
-    const response = await fetch(CONFIG.sheetEndpoint.trim(), options);
+    else {
+      options.cache = "no-store";
+      if (query) {
+        for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value);
+      }
+    }
+    const response = await fetch(url, options);
     if (!response.ok) throw new Error("Sheet request failed");
     const data = await response.json();
     if (data.ok !== true) throw new Error("Sheet did not confirm the request");
@@ -127,6 +133,7 @@
 
   const app = { element, t, dynamic, label, heading, icon, name, motion, photoPlaceholder, arc, request, status };
   const sections = Object.fromEntries([...document.querySelectorAll("main > section")].map(node => [node.id, node]));
+  const wishesPage = sections.wishes.hasAttribute("data-wishes-page");
 
   const brand = document.querySelector("#brand");
   brand.append(icon("spark"), label("span", CONFIG.name));
@@ -134,7 +141,7 @@
   const languageButtons = [...languages.querySelectorAll("button")];
   dynamic(() => {
     document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
-    document.title = t(CONFIG.socialTitle);
+    document.title = wishesPage ? t("wishesTitle", name()) : t(CONFIG.socialTitle);
     document.querySelector('[property="og:title"]').content = document.title;
     document.querySelector('[property="og:image"]').content = new URL(CONFIG.ogPhoto, location.href).href;
     languages.setAttribute("aria-label", t("language"));
@@ -174,11 +181,13 @@
     });
   }
 
-  BirthdayIntro(app, sections.opening);
-  BirthdayDetails(app, sections.details);
-  BirthdayDressup(app, sections["dress-up"], sections.ending);
-  BirthdayRsvp(app, sections.rsvp);
-  BirthdayWishes(app, sections.wishes);
+  if (sections.opening) {
+    BirthdayIntro(app, sections.opening);
+    BirthdayDetails(app, sections.details);
+    BirthdayDressup(app, sections["dress-up"], sections.ending);
+    BirthdayRsvp(app, sections.rsvp);
+  }
+  BirthdayWishes(app, sections.wishes, wishesPage);
 
   for (const anchor of document.querySelectorAll('a[href^="#"]')) {
     anchor.addEventListener("click", event => {

@@ -39,8 +39,10 @@ For social previews, also mirror `socialTitle` and `ogPhoto` into the two `og:` 
 1. Create a Google Sheet for this party and open **Extensions → Apps Script**.
 2. Paste the contents of `google-apps-script/party.gs` into the editor. Save, select `setupParty`, click **Run**, and authorize it. This creates the **RSVP** and **Wishes** tabs and connects the script to this Sheet.
 3. Choose **Deploy → New deployment → Web app**. Set **Execute as** to **Me**, and **Who has access** to **Anyone**. Deploy and copy the URL ending in `/exec`.
-4. Paste that URL into `sheetEndpoint` in `config.js`. Keep the Sheet itself private. The web app exposes the newest 100 wishes and accepts guest submissions. RSVP rows stay in the host's Sheet.
+4. Paste that URL into `sheetEndpoint` in `config.js`. Keep the Sheet itself private. The web app exposes public wishes and accepts guest submissions. RSVP rows stay in the host's Sheet.
 5. Open the published site in a logged-out browser tab. Submit a test RSVP and a test wish, confirm both rows in the Sheet, and reload to check that the wish returns. If you change the script later, update the web app deployment to a new version. [Google Apps Script web apps](https://developers.google.com/apps-script/guides/web)
+
+Share `wishes.html` from the published site so guests can read and post wishes directly. The invitation links to the same page. The wall shows the newest wishes first, with **Show older wishes** when there are more than 100. If you already deployed an earlier version of the script, update that deployment with the current `party.gs` to enable older wishes while keeping the same Sheet and URL.
 
 ## 5. Preview, commit, and publish
 

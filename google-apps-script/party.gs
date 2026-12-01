@@ -46,10 +46,11 @@ function doPost(e) {
   }
 }
 
-function doGet() {
+function doGet(e) {
   try {
     const tab = sheet("Wishes");
-    const last = tab.getLastRow();
+    const before = Number(e && e.parameter && e.parameter.before);
+    const last = Math.min(tab.getLastRow(), Number.isSafeInteger(before) && before >= 2 ? before - 1 : Infinity);
     const count = Math.max(0, Math.min(100, last - 1));
     const wishes = count ? tab.getRange(last - count + 1, 1, count, 3).getValues().reverse()
       .filter(row => row[1] && row[2])
@@ -58,7 +59,8 @@ function doGet() {
         name: String(name),
         message: String(message)
       })) : [];
-    return json({ ok: true, wishes });
+    const nextBefore = last - count + 1;
+    return json({ ok: true, wishes, nextBefore: nextBefore > 2 ? nextBefore : null });
   } catch (error) {
     console.error(error);
     return json({ ok: false });
