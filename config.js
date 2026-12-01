@@ -43,7 +43,7 @@ const CONFIG = {
       note: { en: "PAJAMA PARTY: OFC MY FAVE PINK SATIN AND FLUFFY SLIPPERS HAS TO BE THERE", zh: "睡衣派對：當然少不了我最愛的粉紅緞面睡衣和毛茸茸的拖鞋。" }
     }
   ],
-  sheetEndpoint: "",
+  sheetEndpoint: "", // Leave blank for this browser's demo mode.
   rsvpMaxGuests: 3,
   music: "",
   copy: {
@@ -98,6 +98,7 @@ const CONFIG = {
     viewWish: { en: "See my wish on the wall", zh: "在祝福牆上查看我的留言" },
     backToInvite: { en: "Back to the invitation", zh: "返回邀請函" },
     publicWish: { en: "Your name and wish will appear on this public wall.", zh: "你的名字和祝福會顯示在公開祝福牆上。" },
+    demoWish: { en: "Demo mode. Wishes are only visible in this browser.", zh: "示範模式：祝福只會顯示在這個瀏覽器。" },
     olderWishes: { en: "Show older wishes", zh: "顯示更早的祝福" },
     message: { en: "your wish", zh: "你的祝福" },
     sendWish: { en: "post my wish", zh: "送出祝福" },
@@ -105,7 +106,9 @@ const CONFIG = {
     posted: { en: "your wish is on the wall!", zh: "你的祝福已貼上牆！" },
     loading: { en: "loading wishes…", zh: "正在載入祝福…" },
     sending: { en: "sending…", zh: "正在送出…" },
-    setup: { en: "The host still needs to set up Google Sheets.", zh: "主辦人尚未設定 Google 試算表。" },
+    demoRsvp: { en: "Demo mode. Your RSVP is saved only in this browser.", zh: "示範模式：出席回覆只會儲存在這個瀏覽器。" },
+    demoRsvpSaved: { en: "Your demo RSVP was saved.", zh: "已儲存你的示範回覆。" },
+    demoSaveError: { en: "Couldn't save in this browser. Check that site storage is enabled.", zh: "無法儲存，請確認瀏覽器已允許網站儲存資料。" },
     loadError: { en: "Couldn't load wishes. Try again.", zh: "無法載入祝福，請重試。" },
     retry: { en: "reload wishes", zh: "重載祝福" },
     sendError: { en: "Couldn't confirm that it was saved. Please check with the host.", zh: "無法確認是否儲存，請聯絡主辦人。" },

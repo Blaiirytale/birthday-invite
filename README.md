@@ -1,6 +1,6 @@
 # Birthday invite
 
-A bilingual paper-poster invitation for a birthday party. It runs as static HTML, CSS, and vanilla JavaScript. Google Apps Script handles RSVP and wishes when connected.
+A bilingual paper-poster invitation for a birthday party. It runs as static HTML, CSS, and vanilla JavaScript. With `sheetEndpoint` blank, RSVP and wishes work in demo mode and save in the current browser.
 
 ## 1. Add the photos
 
@@ -34,7 +34,11 @@ Edit `config.js` and fill in both `en` and `zh` for each customer-facing text fi
 
 For social previews, also mirror `socialTitle` and `ogPhoto` into the two `og:` tags in `index.html`. Many link crawlers read the static HTML without running JavaScript. Set `og:image` to the absolute published URL of `images/og.jpg` for those crawlers.
 
-## 4. Connect RSVP and wishes
+## 4. Preview locally or connect shared submissions
+
+Leave `sheetEndpoint` empty for demos. Open the site through the local server in step 5 or through a published URL. Demo wishes appear on the invitation and on `wishes.html` in the same browser at that address. Demo RSVPs are saved in that browser too. The preview data stays in browser storage when you switch to a Sheet.
+
+For live customer invitations where guests need to see each other's wishes and the host needs to collect RSVPs, connect a Google Sheet.
 
 1. Create a Google Sheet for this party and open **Extensions → Apps Script**.
 2. Paste the contents of `google-apps-script/party.gs` into the editor. Save, select `setupParty`, click **Run**, and authorize it. This creates the **RSVP** and **Wishes** tabs and connects the script to this Sheet.

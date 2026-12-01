@@ -584,7 +584,7 @@
 .wish-note.lime { background: #e0f6a3; }
 .wish-note.yellow { background: #fff09c; }
 .wish-author { margin-top: 8px; font-weight: 700; }
-.wish-privacy {
+.form-storage-note {
   font-size: .82rem;
   line-height: 1.45;
 }
@@ -595,6 +595,7 @@
   background: var(--yellow);
 }
 .wishes-page { min-height: calc(100svh - 58px); }
+.wishes-page > .form-storage-note { text-align: center; }
 .wishes-nav {
   align-items: center;
   gap: 13px;

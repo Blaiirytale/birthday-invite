@@ -1,5 +1,5 @@
 function BirthdayRsvp(app, section) {
-  const { element, label, heading, icon, status, request } = app;
+  const { element, label, heading, icon, status, request, demoMode } = app;
   const form = element("form", { className: "paper-form", noValidate: true });
   const field = (key, control) => element("label", { className: "form-field" },
     label("span", key), control);
@@ -20,16 +20,15 @@ function BirthdayRsvp(app, section) {
   const update = status(feedback);
   const success = element("div", { className: "rsvp-sparkles", hidden: true, "aria-hidden": "true" },
     icon("spark"), BirthdayTiara("rsvp"), icon("star"));
-  form.append(field("name", name), choices, guestsField, field("notes", notes), field("song", song),
-    element("div", { className: "form-actions" }, submit, success), feedback);
+  form.append(field("name", name), choices, guestsField, field("notes", notes), field("song", song));
+  if (demoMode) form.append(label("p", "demoRsvp", { className: "form-storage-note" }));
+  form.append(element("div", { className: "form-actions" }, submit, success), feedback);
   section.append(heading(section, "rsvp"), form);
-  if (!CONFIG.sheetEndpoint.trim()) update("setup");
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (submit.disabled) return;
     success.hidden = true;
-    if (!CONFIG.sheetEndpoint.trim()) { update("setup"); return; }
     if (!name.value.trim()) {
       update("emptyInput");
       name.focus();
@@ -46,9 +45,9 @@ function BirthdayRsvp(app, section) {
       form.reset();
       guestsField.hidden = guests.disabled = false;
       success.hidden = !isComing;
-      update(isComing ? "seeYou" : "declined");
+      update(demoMode ? "demoRsvpSaved" : isComing ? "seeYou" : "declined");
     } catch {
-      update("sendError");
+      update(demoMode ? "demoSaveError" : "sendError");
     } finally {
       submit.disabled = false;
     }

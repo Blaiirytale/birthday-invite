@@ -101,9 +101,33 @@
     return title;
   }
 
+  const sheetEndpoint = CONFIG.sheetEndpoint.trim();
+  const demoMode = !sheetEndpoint;
+  const demoKey = "birthday-demo:" + new URL(".", location.href).pathname;
+
+  function demoRequest(payload, query) {
+    const key = demoKey + (payload?.type === "rsvp" ? ":rsvps" : ":wishes");
+    const entries = JSON.parse(localStorage.getItem(key) ?? "[]");
+    if (payload?.type === "rsvp") {
+      entries.push({ ...payload, lang, timestamp: new Date().toISOString() });
+      localStorage.setItem(key, JSON.stringify(entries));
+      return { ok: true };
+    }
+    if (payload?.type === "wish") {
+      const wish = { name: payload.name, message: payload.message, timestamp: new Date().toISOString() };
+      entries.push(wish);
+      localStorage.setItem(key, JSON.stringify(entries));
+      return { ok: true, wish };
+    }
+    const end = query ? Math.min(entries.length, query.before - 2) : entries.length;
+    const start = Math.max(0, end - 100);
+    return { ok: true, wishes: entries.slice(start, end).reverse(), nextBefore: start ? start + 2 : null };
+  }
+
   async function request(payload, query) {
+    if (demoMode) return demoRequest(payload, query);
     const options = { credentials: "omit", redirect: "follow" };
-    const url = new URL(CONFIG.sheetEndpoint.trim(), location.href);
+    const url = new URL(sheetEndpoint, location.href);
     if (payload) Object.assign(options, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
@@ -131,7 +155,7 @@
     };
   }
 
-  const app = { element, t, dynamic, label, heading, icon, name, motion, photoPlaceholder, arc, request, status };
+  const app = { element, t, dynamic, label, heading, icon, name, motion, photoPlaceholder, arc, request, status, demoMode };
   const sections = Object.fromEntries([...document.querySelectorAll("main > section")].map(node => [node.id, node]));
   const wishesPage = sections.wishes.hasAttribute("data-wishes-page");
 

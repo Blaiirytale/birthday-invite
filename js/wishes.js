@@ -1,5 +1,5 @@
 function BirthdayWishes(app, section, standalone) {
-  const { element, label, heading, status, request, name: birthdayName } = app;
+  const { element, label, heading, status, request, name: birthdayName, demoMode } = app;
   const form = element("form", { className: "paper-form wish-form", noValidate: true });
   const name = element("input", { name: "name", type: "text", required: true, maxLength: 80, autocomplete: "name" });
   const message = element("textarea", { name: "message", required: true, rows: 3, maxLength: 200 });
@@ -69,9 +69,11 @@ function BirthdayWishes(app, section, standalone) {
 
   form.append(
     element("label", { className: "form-field" }, label("span", "name"), name),
-    element("label", { className: "form-field" }, label("span", "message"), message),
-    label("p", "publicWish", { className: "wish-privacy" }), submit, feedback
+    element("label", { className: "form-field" }, label("span", "message"), message)
   );
+  const storageNote = label("p", demoMode ? "demoWish" : "publicWish", { className: "form-storage-note" });
+  if (!standalone || !demoMode) form.append(storageNote);
+  form.append(submit, feedback);
   if (standalone) {
     form.id = "write-a-wish";
     form.append(viewWish);
@@ -81,23 +83,20 @@ function BirthdayWishes(app, section, standalone) {
     const nav = element("div", { className: "section-actions wishes-nav" },
       label("a", "writeWish", { className: "sticker-button", href: "#write-a-wish" }),
       label("a", "backToInvite", { className: "wish-return", href: "./#wishes" }));
-    section.append(heading(section, "wishesTitle", birthdayName, "h1"), nav, wall, wallMessage, retry, older, form);
+    section.append(heading(section, "wishesTitle", birthdayName, "h1"), nav);
+    if (demoMode) section.append(storageNote);
+    section.append(wall, wallMessage, retry, older, form);
     older.addEventListener("click", () => load(true));
   } else {
     const link = label("a", "allWishes", { className: "sticker-button all-wishes-link", href: "wishes.html" });
     section.append(heading(section, "wishes"), link, form, wallMessage, retry, wall);
   }
   retry.addEventListener("click", () => load());
-  if (CONFIG.sheetEndpoint.trim()) load();
-  else {
-    if (!standalone) update("setup");
-    updateWall(standalone ? "setup" : "empty");
-  }
+  load();
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (submit.disabled) return;
-    if (!CONFIG.sheetEndpoint.trim()) { update("setup"); return; }
     const draft = { name: name.value.trim(), message: message.value.trim() };
     if (!draft.name || !draft.message) {
       update("emptyInput");
@@ -126,7 +125,7 @@ function BirthdayWishes(app, section, standalone) {
       item.note.remove();
       local.splice(local.indexOf(item), 1);
       if (!wall.children.length && !requestInProgress && retry.hidden) updateWall("empty");
-      update("sendError");
+      update(demoMode ? "demoSaveError" : "sendError");
     } finally {
       submit.disabled = false;
     }
