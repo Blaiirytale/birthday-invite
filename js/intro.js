@@ -25,6 +25,13 @@ function BirthdayTiara(id) {
       <circle cx="10" cy="48" r="4.5"/><circle cx="49" cy="20" r="5"/><circle cx="105" cy="10" r="5.5"/><circle cx="161" cy="20" r="5"/><circle cx="200" cy="48" r="4.5"/>
     </g>
   </svg>`;
+  if (CONFIG.tiaraPhoto) {
+    const photo = new Image();
+    photo.alt = "";
+    photo.draggable = false;
+    photo.addEventListener("load", () => tiara.replaceChildren(photo));
+    photo.src = CONFIG.tiaraPhoto;
+  }
   return tiara;
 }
 

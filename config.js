@@ -3,6 +3,7 @@ const CONFIG = {
   name: { en: "Izzie", zh: "Izzie" },
   age: "21",
   babyPhoto: "images/baby.jpg",
+  tiaraPhoto: "images/tiara.png",
   ogPhoto: "images/og.jpg",
   socialTitle: { en: "You're invited to Izzie's bday", zh: "邀請你來參加 Izzie 的生日派對" },
   headline: { en: "You are invited", zh: "誠摯邀請你" },
