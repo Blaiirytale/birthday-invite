@@ -1,0 +1,80 @@
+.crown-button:not([aria-disabled]) .tiara-art { animation: crown-hover 2.8s ease-in-out infinite; }
+.crowned .crown-button { animation: crown-drop .63s cubic-bezier(.21,.65,.35,1) both; }
+.crown-celebration .arc-title text {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: .76;
+  opacity: 0;
+  animation: glyph-pop .33s cubic-bezier(.2,.8,.3,1.45) calc(var(--letter-delay) + 130ms) forwards;
+}
+.crown-celebration .crown-confetti .paper-bit { animation: burst .9s ease-out var(--delay) both; }
+.party-next:not([hidden]) { animation: sticker-pop .45s .35s both; }
+.strips-arrived .detail-strip { animation: strip-in .5s var(--delay) both; }
+.paper-doll { animation: sway 4.3s ease-in-out infinite; }
+.outfit-leave { animation: outfit-leave .66s cubic-bezier(.47,.08,.66,.67) both; }
+.outfit-enter { animation: outfit-enter .68s cubic-bezier(.2,.7,.24,1.18) both; }
+.outfit-enter .fold-tabs { animation: fold .32s .36s both; }
+.rsvp-sparkles:not([hidden]), .wish-pop { animation: sticker-pop .45s both; }
+.stickers-falling .paper-bit { animation: fall 4.4s linear calc(var(--delay) * 7) 2 both; }
+
+@keyframes crown-hover {
+  0%, 100% { transform: translateY(-2px) rotate(-4deg); }
+  50% { transform: translateY(-10px) rotate(4deg); }
+}
+@keyframes crown-drop {
+  0% { transform: translateY(-8px) rotate(4deg); }
+  58% { transform: translateY(calc(var(--crown-drop) + 5px)) rotate(-9deg); }
+  77% { transform: translateY(calc(var(--crown-drop) - 8px)) rotate(-5deg); }
+  100% { transform: translateY(var(--crown-drop)) rotate(-8deg); }
+}
+@keyframes glyph-pop { 62% { opacity: 1; scale: 1.11; } to { opacity: 1; scale: 1; } }
+@keyframes burst {
+  0% { opacity: 0; transform: scale(.3); }
+  20% { opacity: 1; }
+  73% { opacity: 1; }
+  to { transform: translate(var(--travel-x), var(--travel-y)) rotate(var(--spin)) scale(.85); opacity: 0; }
+}
+@keyframes sticker-pop {
+  0% { opacity: 0; scale: .78; }
+  70% { opacity: 1; scale: 1.07; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes strip-in {
+  from { opacity: .25; translate: -25px 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+@keyframes outfit-leave {
+  18% { transform: translateY(-13px) rotateX(23deg) skewY(3deg); opacity: 1; }
+  49% { transform: translate(calc(var(--direction) * -40px), -27px) rotateY(-46deg) rotateX(-21deg) skewY(-8deg); }
+  100% { transform: translate(calc(var(--direction) * -170px), -39px) rotateY(72deg) rotateX(33deg) skewY(11deg); opacity: 0; }
+}
+@keyframes outfit-enter {
+  0% { transform: translate(calc(var(--direction) * 154px), -32px) rotateY(-71deg) rotateX(29deg) skewY(-9deg); opacity: 0; }
+  39% { transform: translate(calc(var(--direction) * 48px), -21px) rotateY(38deg) rotateX(-23deg) skewY(8deg); opacity: 1; }
+  72% { transform: translateY(-4px) rotateY(-13deg) rotateX(9deg) skewY(-2deg); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes fold {
+  from { transform: scaleX(1.35) rotateY(41deg); opacity: 0; }
+  65% { opacity: 1; transform: scaleX(.96) rotateY(-12deg); }
+  to { transform: none; opacity: 1; }
+}
+@keyframes fall {
+  from { opacity: 0; transform: translateY(-35px) rotate(0); }
+  22%, 77% { opacity: .88; }
+  to { opacity: 0; transform: translateY(286px) rotate(var(--spin)); }
+}
+@keyframes cross-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cross-out { from { opacity: 1; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .crown-celebration .arc-title text { opacity: 1; scale: 1; }
+  .outfit-enter { animation: cross-in .16s both !important; }
+  .outfit-leave { animation: cross-out .16s both !important; }
+  .ending-confetti .paper-bit { opacity: .65; transform: translateY(var(--travel-x)) rotate(var(--spin)); }
+}
