@@ -91,7 +91,7 @@
   object-fit: cover;
   clip-path: polygon(0 3%, 15% 0, 35% 2%, 57% 0, 97% 2%, 100% 31%, 98% 49%, 100% 76%, 98% 98%, 69% 100%, 51% 97%, 19% 100%, 0 96%, 2% 73%);
 }
-.photo-filter { filter: grayscale(1) sepia(.55) hue-rotate(188deg) saturate(2) contrast(1.25); }
+.photo-filter { filter: grayscale(1) brightness(1.2) contrast(.9) sepia(.5) hue-rotate(188deg) saturate(1.55); }
 .photo-empty {
   display: grid;
   align-content: center;
