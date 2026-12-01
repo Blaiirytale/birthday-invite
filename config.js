@@ -24,7 +24,7 @@ const CONFIG = {
       photo: "images/looks/look1.png",
       items: ["images/looks/look1-item1.png", "images/looks/look1-item2.png", "images/looks/look1-item3.png"],
       itemNames: [{ en: "Pink tulle dress", zh: "粉紅薄紗洋裝" }, { en: "Silver tiara", zh: "銀色皇冠" }, { en: "Satin ballet flats", zh: "緞面芭蕾平底鞋" }],
-      note: { en: "Princess mode: tiara on, sparkles everywhere.", zh: "公主模式：戴上皇冠，全身閃亮。" }
+      note: { en: "PRINCESS MODE: TIARA, A LOT LOT OF SPARKLES AND LIL DRESS.", zh: "公主模式：小皇冠、超多超多亮片，再加一件小洋裝。" }
     },
     {
       title: { en: "Look 2", zh: "造型 2" },
@@ -32,7 +32,7 @@ const CONFIG = {
       photo: "images/looks/look2.png",
       items: ["images/looks/look2-item1.png", "images/looks/look2-item2.png", "images/looks/look2-item3.png"],
       itemNames: [{ en: "Baby-blue tee", zh: "粉藍短版上衣" }, { en: "Pink ruffle skirt", zh: "粉紅荷葉邊裙" }, { en: "Platform sneakers", zh: "厚底運動鞋" }],
-      note: { en: "Y2K on the dance floor: pink ruffles and platforms.", zh: "千禧舞池：粉紅荷葉邊配厚底鞋。" }
+      note: { en: "GOING Y2K ON THE DANCE FLOOR: SUPER CUTE PINK RUFFLES AND FAVE PLATFORMS", zh: "舞池走 Y2K 風：超可愛的粉紅荷葉邊，配上我最愛的厚底鞋。" }
     },
     {
       title: { en: "Look 3", zh: "造型 3" },
@@ -40,7 +40,7 @@ const CONFIG = {
       photo: "images/looks/look3.png",
       items: ["images/looks/look3-item1.png", "images/looks/look3-item2.png", "images/looks/look3-item3.png"],
       itemNames: [{ en: "Satin pajama top", zh: "緞面睡衣上衣" }, { en: "Satin pajama pants", zh: "緞面睡褲" }, { en: "Fluffy slippers", zh: "毛絨拖鞋" }],
-      note: { en: "Pajama party: pink satin and fluffy slippers.", zh: "睡衣派對：粉紅緞面睡衣配毛絨拖鞋。" }
+      note: { en: "PAJAMA PARTY: OFC MY FAVE PINK SATIN AND FLUFFY SLIPPERS HAS TO BE THERE", zh: "睡衣派對：當然少不了我最愛的粉紅緞面睡衣和毛茸茸的拖鞋。" }
     }
   ],
   sheetEndpoint: "",
