@@ -3,7 +3,6 @@ const CONFIG = {
   name: { en: "Izzie", zh: "Izzie" },
   age: "21",
   babyPhoto: "images/baby.jpg",
-  headPhoto: "images/head.png",
   ogPhoto: "images/og.jpg",
   socialTitle: { en: "You're invited to Izzie's bday", zh: "邀請你來參加 Izzie 的生日派對" },
   headline: { en: "You are invited", zh: "誠摯邀請你" },
@@ -18,14 +17,32 @@ const CONFIG = {
     dressCode: { en: "Sparkly, pink, anything that twinkles", zh: "閃亮、粉紅、會發光的都可以" },
     rsvpBy: { en: "Wednesday 3rd September", zh: "9月3日（三）前" }
   },
-  dollBody: "images/doll/body.png",
-  dollTabs: "images/doll/tabs.svg",
-  outfits: [
-    { img: "images/doll/outfit-1.png", label: { en: "Princess", zh: "公主" } },
-    { img: "images/doll/outfit-2.png", label: { en: "Party", zh: "派對" } },
-    { img: "images/doll/outfit-3.png", label: { en: "Pajama party", zh: "睡衣派對" } }
+  looks: [
+    {
+      title: { en: "Look 1", zh: "造型 1" },
+      time: "7:00 PM",
+      photo: "images/looks/look1.png",
+      items: ["images/looks/look1-item1.png", "images/looks/look1-item2.png", "images/looks/look1-item3.png"],
+      itemNames: [{ en: "Pink tulle dress", zh: "粉紅薄紗洋裝" }, { en: "Silver tiara", zh: "銀色皇冠" }, { en: "Satin ballet flats", zh: "緞面芭蕾平底鞋" }],
+      note: { en: "Princess mode: tiara on, sparkles everywhere.", zh: "公主模式：戴上皇冠，全身閃亮。" }
+    },
+    {
+      title: { en: "Look 2", zh: "造型 2" },
+      time: "9:00 PM",
+      photo: "images/looks/look2.png",
+      items: ["images/looks/look2-item1.png", "images/looks/look2-item2.png", "images/looks/look2-item3.png"],
+      itemNames: [{ en: "Baby-blue tee", zh: "粉藍短版上衣" }, { en: "Pink ruffle skirt", zh: "粉紅荷葉邊裙" }, { en: "Platform sneakers", zh: "厚底運動鞋" }],
+      note: { en: "Y2K on the dance floor: pink ruffles and platforms.", zh: "千禧舞池：粉紅荷葉邊配厚底鞋。" }
+    },
+    {
+      title: { en: "Look 3", zh: "造型 3" },
+      time: "11:30 PM",
+      photo: "images/looks/look3.png",
+      items: ["images/looks/look3-item1.png", "images/looks/look3-item2.png", "images/looks/look3-item3.png"],
+      itemNames: [{ en: "Satin pajama top", zh: "緞面睡衣上衣" }, { en: "Satin pajama pants", zh: "緞面睡褲" }, { en: "Fluffy slippers", zh: "毛絨拖鞋" }],
+      note: { en: "Pajama party: pink satin and fluffy slippers.", zh: "睡衣派對：粉紅緞面睡衣配毛絨拖鞋。" }
+    }
   ],
-  dollHeadPosition: { top: "2%", left: "50%", width: "34%" },
   sheetEndpoint: "",
   rsvpMaxGuests: 3,
   music: "",
@@ -39,7 +56,6 @@ const CONFIG = {
     scroll: { en: "scroll for party details", zh: "往下滑看派對詳情" },
     crown: { en: "tap to crown her", zh: "點我戴上皇冠" },
     photo: { en: "childhood photo of {name}", zh: "{name} 的童年照片" },
-    head: { en: "head cutout of {name}", zh: "{name} 的頭像剪影" },
     placeholder: { en: "put {file} here", zh: "把 {file} 放在這裡" },
     letsParty: { en: "let’s party →", zh: "派對開始 →" },
     details: { en: "Party details", zh: "派對詳情" },
@@ -57,10 +73,13 @@ const CONFIG = {
     map: { en: "Open map", zh: "開啟地圖" },
     calendar: { en: "Add to calendar", zh: "加入行事曆" },
     calendarFile: { en: "birthday-party.ics", zh: "生日派對.ics" },
-    dressUp: { en: "Dress up {name}", zh: "幫 {name} 換裝" },
-    previous: { en: "Previous outfit", zh: "上一套服裝" },
-    next: { en: "Next outfit", zh: "下一套服裝" },
-    outfitStatus: { en: "{outfit}, {index}/{total}", zh: "{outfit}，{index}/{total}" },
+    dressUp: { en: "{name}’s lookbook", zh: "{name} 的派對穿搭" },
+    previous: { en: "Previous look", zh: "上一個造型" },
+    next: { en: "Next look", zh: "下一個造型" },
+    chooseLook: { en: "Choose a look", zh: "選擇造型" },
+    lookStatus: { en: "{title}, {index}/{total}", zh: "{title}，{index}/{total}" },
+    lookPhoto: { en: "{name} wearing {title}", zh: "{name} 的{title}全身穿搭" },
+    lookItem: { en: "Outfit item {index}", zh: "穿搭單品 {index}" },
     rsvp: { en: "RSVP", zh: "出席回覆" },
     name: { en: "your name", zh: "你的名字" },
     coming: { en: "coming?", zh: "會來嗎？" },

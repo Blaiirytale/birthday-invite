@@ -4,19 +4,29 @@ A bilingual paper-poster invitation for a birthday party. It runs as static HTML
 
 ## 1. Add the photos
 
-Replace the three empty files in `images/` with your own photos. The filenames are case-sensitive.
+The filenames are case-sensitive. Add the opening and link-preview photos when setting up a customer’s invitation.
 
 | File | What to add |
 | --- | --- |
 | `images/baby.jpg` | A baby or childhood photo. The site crops it to the poster and renders it in royal-blue duotone halftone. Start with a close-up and leave space above the head for the tiara. |
-| `images/head.png` | A transparent PNG of the birthday person's head only. Use an image editor, remove.bg, or iPhone Copy Subject, then trim the transparent space around the head. |
+| `images/head.png` | An empty legacy slot kept for compatibility. The lookbook uses full-body cutouts. |
 | `images/og.jpg` | A share-preview JPEG. A 1200 × 630 image is a practical starting size. |
 
-The baby and head slots show their filenames until valid images are added. The share-preview slot is used by link previews.
+The opening photo slot shows its filename until a valid image is added. The share-preview slot is used by link previews.
 
-## 2. Line up the head
+## 2. Replace the lookbook photos
 
-Open the dress-up section. In `config.js`, change `dollHeadPosition.top` to move the head vertically, `left` to move its center horizontally, and `width` to resize it. The percentages refer to the whole doll canvas. The default is `{ top: "2%", left: "50%", width: "34%" }`. Check the ending too. It uses the same positioning and outfit. If you replace the doll artwork, keep each transparent layer on the same 320 × 460 aspect ratio.
+The demo images are AI-generated. Replace them with the customer's real photos.
+
+| Look | Full-body cutout | Optional clothing and accessory cutouts |
+| --- | --- | --- |
+| 1 | `images/looks/look1.png` | `images/looks/look1-item1.png`, `images/looks/look1-item2.png`, `images/looks/look1-item3.png` |
+| 2 | `images/looks/look2.png` | `images/looks/look2-item1.png`, `images/looks/look2-item2.png`, `images/looks/look2-item3.png` |
+| 3 | `images/looks/look3.png` | `images/looks/look3-item1.png`, `images/looks/look3-item2.png`, `images/looks/look3-item3.png` |
+
+Photograph the person standing straight-on, from the same distance for all three looks. Frame from head to shoes and use an even background so the cutouts are easy to make. On an iPhone, open the photo in **Photos**, press and hold the person or item, and choose **Copy Subject** (also called lifting the subject). Paste it into a note and save or export it as a transparent PNG. You can also use remove.bg and download the transparent PNG. Trim excess transparent space around each subject. [Apple’s guide to lifting a subject](https://support.apple.com/en-ie/guide/iphone/iphfe4809658/ios)
+
+Replace the demo files under the same names and update each look’s title, time, note, and optional bilingual `itemNames` in `config.js`. Remove an unused path from `items` or leave it blank to omit that piece. Missing outfit photos show a dashed placeholder with the filename. The ending mirrors the selected look.
 
 ## 3. Edit the invitation
 
@@ -34,7 +44,7 @@ For social previews, also mirror `socialTitle` and `ogPhoto` into the two `og:` 
 
 ## 5. Preview, commit, and publish
 
-From the project directory, run `python3 -m http.server 8000` and open `http://localhost:8000`. At phone width, try both languages, crown the photo, download the calendar event, switch outfits with buttons and a swipe, and check the forms. Commit your customizations on `main` before publishing.
+From the project directory, run `python3 -m http.server 8000` and open `http://localhost:8000`. At phone width, try both languages, crown the photo, download the calendar event, switch looks with the arrows, side tabs, and a swipe, and check the forms. Commit your customizations on `main` before publishing.
 
 When you are ready to make the repository public, run the following from the project directory with GitHub CLI authenticated as an account that can create repositories under `Blaiirytale`. The first command creates the repository and pushes the local commit. The second enables GitHub Pages from the root of `main`.
 

@@ -10,10 +10,16 @@
 .crown-celebration .crown-confetti .paper-bit { animation: burst .9s ease-out var(--delay) both; }
 .party-next:not([hidden]) { animation: sticker-pop .45s .35s both; }
 .strips-arrived .detail-strip { animation: strip-in .5s var(--delay) both; }
-.paper-doll { animation: sway 4.3s ease-in-out infinite; }
-.outfit-leave { animation: outfit-leave .66s cubic-bezier(.47,.08,.66,.67) both; }
-.outfit-enter { animation: outfit-enter .68s cubic-bezier(.2,.7,.24,1.18) both; }
-.outfit-enter .fold-tabs { animation: fold .32s .36s both; }
+.look-entering { z-index: 2; animation: look-page-in .52s .14s cubic-bezier(.16,.68,.28,1) both; }
+.look-leaving { z-index: 3; pointer-events: none; animation: look-page-out .53s cubic-bezier(.52,.06,.5,.93) both; }
+.look-entering::after { animation: look-shadow .53s .14s both; }
+.look-leaving::after { animation: look-shadow .48s reverse both; }
+.look-entering .sticker-slap {
+  animation: look-slap .28s cubic-bezier(.2,.78,.3,1.3) var(--slap-delay) both;
+}
+.look-page .look-portrait .look-cutout, .look-item .look-cutout {
+  animation: look-wiggle 6s calc(var(--slap-delay) * 2) ease-in-out infinite alternate;
+}
 .rsvp-sparkles:not([hidden]), .wish-pop { animation: sticker-pop .45s both; }
 .stickers-falling .paper-bit { animation: fall 4.4s linear calc(var(--delay) * 7) 2 both; }
 
@@ -43,25 +49,31 @@
   from { opacity: .25; translate: -25px 8px; }
   to { opacity: 1; translate: 0 0; }
 }
-@keyframes sway {
-  0%, 100% { transform: rotate(-2.5deg); }
-  50% { transform: rotate(2.5deg); }
+@keyframes look-page-out {
+  0% { transform: rotateY(0); opacity: 1; }
+  50% { transform: rotateY(-39deg) skewY(-1.5deg); }
+  84% { transform: rotateY(-81deg) skewY(-.5deg); opacity: 1; }
+  to { transform: rotateY(-94deg); opacity: 0; }
 }
-@keyframes outfit-leave {
-  18% { transform: translateY(-13px) rotateX(23deg) skewY(3deg); opacity: 1; }
-  49% { transform: translate(calc(var(--direction) * -40px), -27px) rotateY(-46deg) rotateX(-21deg) skewY(-8deg); }
-  100% { transform: translate(calc(var(--direction) * -170px), -39px) rotateY(72deg) rotateX(33deg) skewY(11deg); opacity: 0; }
+@keyframes look-page-in {
+  0% { transform: rotateY(76deg) skewY(1.5deg); opacity: 0; }
+  35% { transform: rotateY(39deg) skewY(-.8deg); opacity: 1; }
+  78% { transform: rotateY(-4deg); }
+  to { transform: rotateY(0); opacity: 1; }
 }
-@keyframes outfit-enter {
-  0% { transform: translate(calc(var(--direction) * 154px), -32px) rotateY(-71deg) rotateX(29deg) skewY(-9deg); opacity: 0; }
-  39% { transform: translate(calc(var(--direction) * 48px), -21px) rotateY(38deg) rotateX(-23deg) skewY(8deg); opacity: 1; }
-  72% { transform: translateY(-4px) rotateY(-13deg) rotateX(9deg) skewY(-2deg); }
-  100% { transform: none; opacity: 1; }
+@keyframes look-shadow {
+  from { opacity: .78; transform: translateX(47%); }
+  52% { opacity: .55; }
+  to { opacity: 0; transform: translateX(-45%); }
 }
-@keyframes fold {
-  from { transform: scaleX(1.35) rotateY(41deg); opacity: 0; }
-  65% { opacity: 1; transform: scaleX(.96) rotateY(-12deg); }
-  to { transform: none; opacity: 1; }
+@keyframes look-slap {
+  from { opacity: 0; transform: translateY(-12px) rotate(calc(var(--sticker-turn) - 9deg)) scale(1.12); }
+  62% { opacity: 1; transform: translateY(2px) rotate(calc(var(--sticker-turn) + 2deg)) scale(.97); }
+  to { opacity: 1; transform: rotate(var(--sticker-turn)) scale(1); }
+}
+@keyframes look-wiggle {
+  from { transform: translateY(1px) rotate(-.55deg); }
+  to { transform: translateY(-1px) rotate(.55deg); }
 }
 @keyframes fall {
   from { opacity: 0; transform: translateY(-35px) rotate(0); }
@@ -74,7 +86,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .crown-celebration .arc-title text { opacity: 1; scale: 1; }
-  .outfit-enter { animation: cross-in .16s both !important; }
-  .outfit-leave { animation: cross-out .16s both !important; }
+  .look-entering { animation: cross-in .16s both !important; }
+  .look-leaving { animation: cross-out .16s both !important; }
   .ending-confetti .paper-bit { opacity: .65; transform: translateY(var(--travel-x)) rotate(var(--spin)); }
 }
