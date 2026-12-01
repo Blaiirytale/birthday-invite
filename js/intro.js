@@ -61,7 +61,7 @@ function BirthdayIntro(app, section) {
   const photo = element("div", { className: "photo-paper" });
   const placeholder = photoPlaceholder(CONFIG.babyPhoto, "baby-placeholder", "camera");
   photo.append(placeholder);
-  BirthdayHalftone(CONFIG.babyPhoto, placeholder, (node) => {
+  BirthdayPhoto(CONFIG.babyPhoto, CONFIG.babyPhotoStyle, placeholder, (node) => {
     dynamic(() => {
       const text = t("photo", name());
       if (node instanceof HTMLImageElement) node.alt = text;

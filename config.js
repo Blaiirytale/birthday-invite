@@ -3,6 +3,7 @@ const CONFIG = {
   name: { en: "Izzie", zh: "Izzie" },
   age: "21",
   babyPhoto: "images/baby.jpg",
+  babyPhotoStyle: "color",
   tiaraPhoto: "images/tiara.png",
   endingGift: {
     box: "images/gift-box.png",
